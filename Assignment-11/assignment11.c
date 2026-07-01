@@ -6,7 +6,8 @@
 
 int main(void)
 {
-  char answer[] = "y";
+  char *answer = malloc(sizeof(char));
+  *answer = 'y';
 
   //allocate store for 3 scores
   double *scores = malloc(INITIAL_CAPACITY * sizeof(double));
@@ -20,8 +21,8 @@ int main(void)
 
   //initialize a variable to increase and iterate through our array to store scores
   int numScores;
-
-  for(numScores = 0; strcmp(answer, "y") == 0; ++numScores)
+  // made runs under 8
+  for(numScores = 0; strcmp(answer, "y") == 0 && numScores < 8; ++numScores)
   {
     //dynamically
     if(numScores == capacity)
@@ -38,10 +39,12 @@ int main(void)
     //store input in our array
     printf("Enter a test score: ");
     scanf("%lf", &scores[numScores]);
-
-    //ask the user if they would like to continue
-    printf("Would you like to continue? y/n ");
-    scanf("%s", &answer);
+    if (numScores < 7)
+    {
+      //ask the user if they would like to continue
+      printf("Would you like to continue? y/n ");
+      scanf("%s", answer); // <-- using & returns the memory address of the array itself! the array is THE memory address in this case - akimoi0
+    }
   }
 
   double sum = 0;
@@ -56,6 +59,6 @@ int main(void)
   printf("%.2f is the average.\n", sum / numScores);
 
   free(scores);
-
+  free(answer);
   return 0;
 }
