@@ -16,19 +16,20 @@ void main(void)
 	scanf("%d", &count);
 
 	//flip coin and track results
-	int i, result; 
+	int i, result;
 	int heads = 0;
 	int tails = 0;
-	for (i = 0; i < count; i++) 
+	for (i = 0; i < count; i++)
 	{
 		result = (rand() % (upper - lower + 1)) + lower;
-		if (result == 1) 
+		switch (result)
 		{
+		case 1:
 			heads++;
-		}
-		else if (result == 2)
-		{
+			break;
+		default:
 			tails++;
+			break;
 		}
 	}
 
